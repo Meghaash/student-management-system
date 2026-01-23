@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+        }
+
+        .login-sidebar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-sidebar h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .login-sidebar p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .login-form-container {
+            flex: 1;
+            padding: 50px;
+        }
+
+        .login-form h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .quick-login {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .quick-login h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .quick-login-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .quick-login-btn {
+            padding: 10px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .quick-login-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+
+            .login-sidebar {
+                padding: 30px;
+            }
+
+            .login-form-container {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-sidebar">
+            <h1>🎓 Student Management System</h1>
+            <p>Welcome to our comprehensive school management platform. Login to access your personalized dashboard.</p>
+            <br>
+            <p><strong>Role-Based Access:</strong></p>
+            <ul style="margin-top: 15px; line-height: 2;">
+                <li>👨‍💼 Admin - Full system control</li>
+                <li>🎓 Principal - School oversight</li>
+                <li>👨‍🏫 Teachers - Student management</li>
+                <li>🚌 Bus Drivers - Route management</li>
+                <li>👨‍👩‍👧 Parents - Child's information</li>
+                <li>🎒 Students - Personal dashboard</li>
+            </ul>
+        </div>
+
+        <div class="login-form-container">
+            <h2>Login</h2>
+            
+            <div id="alertMessage"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="roleSelect" required>
+                        <option value="">Select Your Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="principal">Principal</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="bus_driver">Bus Driver</option>
+                        <option value="parent">Parent</option>
+                        <option value="student">Student</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+
+            <div class="quick-login">
+                <h4>🚀 Quick Demo Login</h4>
+                <div class="quick-login-grid">
+                    <button class="quick-login-btn" onclick="quickLogin('admin', 'admin123')">Admin</button>
+                    <button class="quick-login-btn" onclick="quickLogin('principal', 'principal123')">Principal</button>
+                    <button class="quick-login-btn" onclick="quickLogin('teacher1', 'teacher123')">Teacher</button>
+                    <button class="quick-login-btn" onclick="quickLogin('driver1', 'driver123')">Driver</button>
+                    <button class="quick-login-btn" onclick="quickLogin('parent1', 'parent1123')">Parent</button>
+                    <button class="quick-login-btn" onclick="quickLogin('student1', 'student1123')">Student</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle form submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            await performLogin(username, password);
+        });
+
+        async function performLogin(username, password) {
+            const alertDiv = document.getElementById('alertMessage');
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    alertDiv.innerHTML = '<div class="alert alert-success">✅ Login successful! Redirecting...</div>';
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                } else {
+                    alertDiv.innerHTML = '<div class="alert alert-danger">❌ Invalid username or password</div>';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alertDiv.innerHTML = '<div class="alert alert-danger">❌ Login failed. Please try again.</div>';
+            }
+
+            // Clear alert after 3 seconds
+            setTimeout(() => {
+                if (!alertDiv.innerHTML.includes('success')) {
+                    alertDiv.innerHTML = '';
+                }
+            }, 3000);
+        }
+
+        function quickLogin(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            
+            // Set role based on username
+            const roleSelect = document.getElementById('roleSelect');
+            if (username.includes('admin')) roleSelect.value = 'admin';
+            else if (username.includes('principal')) roleSelect.value = 'principal';
+            else if (username.includes('teacher')) roleSelect.value = 'teacher';
+            else if (username.includes('driver')) roleSelect.value = 'bus_driver';
+            else if (username.includes('parent')) roleSelect.value = 'parent';
+            else if (username.includes('student')) roleSelect.value = 'student';
+            
+            performLogin(username, password);
+        }
+    </script>
+</body>
+</html>
